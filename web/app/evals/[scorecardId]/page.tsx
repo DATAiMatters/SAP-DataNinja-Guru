@@ -60,6 +60,9 @@ export default async function ScorecardDetailPage({
           {diff && (
             <DiffBadge value={diff.overall} label={`vs ${previous!.id}`} />
           )}
+          {sameDomain.length > 1 && (
+            <CompareWithMenu current={card} otherRuns={sameDomain.filter((c) => c.id !== card.id)} />
+          )}
         </div>
         <dl className="evals-meta">
           <dt>Domain</dt>
@@ -363,5 +366,45 @@ function DetailList({
         <span className="muted"> · and {hidden} more</span>
       )}
     </div>
+  );
+}
+
+function CompareWithMenu({
+  current,
+  otherRuns,
+}: {
+  current: Scorecard;
+  otherRuns: Scorecard[];
+}) {
+  // Pure server-rendered picker — a <details> element gives us a
+  // dropdown affordance without shipping any client-side JS. Each
+  // option is just an anchor to /evals/compare?a=X&b=Y (current is B).
+  return (
+    <details className="evals-compare-with">
+      <summary>Compare with…</summary>
+      <ul>
+        {otherRuns.map((other) => (
+          <li key={other.id}>
+            <Link
+              href={`/evals/compare?a=${encodeURIComponent(other.id)}&b=${encodeURIComponent(current.id)}`}
+              title={other.config || ""}
+            >
+              <span className="evals-compare-with-score">
+                {other.overall_score.toFixed(1)}
+              </span>{" "}
+              <span className="muted">
+                {new Date(other.timestamp).toLocaleString()}
+              </span>
+              {other.config && (
+                <span className="evals-compare-with-config">
+                  {" · "}
+                  {other.config}
+                </span>
+              )}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </details>
   );
 }

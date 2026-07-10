@@ -96,6 +96,14 @@ function DomainSection({
         <span className="muted" style={{ fontWeight: "normal", fontSize: "0.9rem" }}>
           ({cards.length} run{cards.length === 1 ? "" : "s"})
         </span>
+        {cards.length >= 2 && (
+          <Link
+            href={`/evals/compare?a=${encodeURIComponent(cards[1].id)}&b=${encodeURIComponent(cards[0].id)}`}
+            className="evals-quickcompare"
+          >
+            latest vs previous →
+          </Link>
+        )}
       </h2>
       <table className="evals-table">
         <thead>
