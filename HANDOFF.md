@@ -2,7 +2,7 @@
 
 ## TL;DR for Claude Code
 
-You're building an internal-Syniti web app that lets consultants browse curated SAP table relationship knowledge (joins, SQL, gotchas, S/4 migration changes), search across it, render ERDs interactively, and contribute via votes/comments/annotations. The curated knowledge lives in YAML files in this repo. The social layer (votes, comments) lives in a database. Augmentation pipelines ingest other PDFs/docs and produce more YAML or annotation references.
+You're building a web app that lets consultants browse curated SAP table relationship knowledge (joins, SQL, gotchas, S/4 migration changes), search across it, render ERDs interactively, and contribute via votes/comments/annotations. The curated knowledge lives in YAML files in this repo. The social layer (votes, comments) lives in a database. Augmentation pipelines ingest other PDFs/docs and produce more YAML or annotation references.
 
 The format is locked at v0.2. The schema is in `schema.json`. The seed domain is `domains/classification.yaml`. Don't change the YAML format unless you have a damn good reason and bump `format_version` accordingly.
 
@@ -27,7 +27,7 @@ The format is locked at v0.2. The schema is in `schema.json`. The seed domain is
 | Search              | **MiniSearch (client-side)**    | YAML corpus is small (<1MB even at 20 domains). Index in-browser, instant fuzzy match. No server search needed. |
 | YAML read (runtime) | **`js-yaml`**                   | Browser/Node, fast                                                   |
 | YAML write (offline)| **`ruamel.yaml` (Python)**      | Round-trip safe with comments. App writes via subprocess or service. |
-| Auth                | **NextAuth + email magic link** | Simple, no password hell. Swap for SSO later if Syniti requires.     |
+| Auth                | **NextAuth + email magic link** | Simple, no password hell. Swap for SSO later if needed.          |
 
 If Pedro wants Vercel-deployed (he has Vercel MCP connected), this all works on Vercel except SQLite — swap to Vercel Postgres for that case. Code path stays identical via Drizzle.
 
@@ -133,9 +133,9 @@ Total time to wire this up given the YAML already exists: half a day to a day. D
 
 ## Open questions for Pedro (don't block on these — pick a default and note it)
 
-- Auth provider — NextAuth email magic link OK, or does Syniti require SSO?
-- Deployment target — Vercel? Internal Syniti? Both? Affects DB choice.
-- Multi-tenancy — single instance for all of Syniti, or per-engagement instances? Affects DB schema (engagement_id everywhere) and `sources/` partitioning.
+- Auth provider — NextAuth email magic link OK, or is SSO needed?
+- Deployment target — Vercel? Self-hosted? Both? Affects DB choice.
+- Multi-tenancy — single shared instance, or per-engagement instances? Affects DB schema (engagement_id everywhere) and `sources/` partitioning.
 - Comment moderation — open posting, or require maintainer approval?
 
 ## Pedro context (what he cares about)

@@ -150,7 +150,7 @@ The header rules (1–5) are also enforced in `CLAUDE.md` and CI — they're loc
 
 **Rule:** NextAuth handles sign-in. Admin privileges (inline edits, apply drafts) are a static email allowlist in env config.
 
-**Why:** The repo doesn't have a multi-tenant audience yet. Two-or-three trusted admins is the deployment model. SSO and role hierarchies can be added if Capgemini-internal hosting requires; the auth interface (`lib/auth.ts`) is one file.
+**Why:** The repo doesn't have a multi-tenant audience yet. Two-or-three trusted admins is the deployment model. SSO and role hierarchies can be added if the hosting requires it; the auth interface (`lib/auth.ts`) is one file.
 
 **Why not "any signed-in user can edit"?** The whole point of curated content is that not everyone can edit. Inline edits write directly to disk; the admin gate is what keeps that contract.
 

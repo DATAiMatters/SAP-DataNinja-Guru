@@ -1,12 +1,15 @@
 import "server-only";
 import type { Session } from "next-auth";
 
-// Hard-coded admin allowlist for now. Once we have a real users table with
-// a role column, swap this for a DB-backed check.
-const ADMIN_EMAILS: ReadonlySet<string> = new Set([
-  "pedro.cardoso@syniti.com",
-  "pedro.a.cardoso@capgemini.com",
-]);
+// Admin allowlist from ADMIN_EMAILS (comma-separated). Unset means no admins.
+// Once we have a real users table with a role column, swap this for a
+// DB-backed check.
+const ADMIN_EMAILS: ReadonlySet<string> = new Set(
+  (process.env.ADMIN_EMAILS ?? "")
+    .split(",")
+    .map((email) => email.trim().toLowerCase())
+    .filter(Boolean),
+);
 
 export function isAdminEmail(email: string | null | undefined): boolean {
   if (!email) return false;
